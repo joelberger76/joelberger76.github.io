@@ -2,7 +2,6 @@
   "name": "Joel Berger",
   "photoUrl": "joel-berger.png",
   "description": "Engineering executive with 26 years leading technology organizations at Nationwide and Bread Financial. Founded and now leads Platform Enablement within Bread Financial's Platform Engineering organization, driving AI-powered software delivery (AIDLC) and modern engineering practices for a public financial services company.",
-  "descriptionHtml": "Engineering executive with <span class='text-white font-bold'>26 years</span> leading technology organizations at Nationwide and Bread Financial. Founded and now leads Platform Enablement within Bread Financial's Platform Engineering organization, driving <span class='text-white font-bold'>AI-powered software delivery (AIDLC)</span> and modern engineering practices for a public financial services company.",
   "webpageTitle": "Joel Berger | Platform Engineering & AI Executive",
   "resumeUrl": "/Joel_Berger_Resume.pdf",
 
@@ -17,24 +16,21 @@
   "_analytics_comment": "GoatCounter analytics URL, leave empty to disable. Only loads in production builds.",
   "goatCounterUrl": "https://joelberger.goatcounter.com",
 
-  "_comment": "Add your social links below. Leave the 'url' empty to hide the icon. Set 'showInContact' to true or false to control if it appears in the Contact section.",
+  "_comment": "Add your social links below. Leave the 'url' empty to hide the link. Set 'showInContact' to true or false to control if it appears in the Contact section.",
   "socials": [
     {
       "name": "LinkedIn",
       "url": "https://linkedin.com/in/joeldberger",
-      "icon": "mdi:linkedin",
       "showInContact": true
     },
     {
       "name": "GitHub",
       "url": "",
-      "icon": "mdi:github",
       "showInContact": true
     },
     {
       "name": "Email",
       "url": "mailto:joel@joelberger.dev",
-      "icon": "mdi:email",
       "showInContact": true
     }
   ]

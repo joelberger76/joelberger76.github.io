@@ -1,0 +1,22 @@
+---
+import homeData from '../data/home.json';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <span>{homeData.name} © {year}</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 22px 40px;
+    border-top: 1px solid var(--rule);
+    color: var(--color-subtext);
+  }
+</style>

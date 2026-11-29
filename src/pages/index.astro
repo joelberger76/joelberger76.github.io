@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/nav.astro";
+import Footer from "../components/footer.astro";
 import Home from "../components/home.astro";
 import Skills from "../components/skills.astro";
 import Projects from "../components/projects.astro";
@@ -13,7 +14,6 @@ import localData from '../data/home.json';
 interface Social {
   name: string;
   url: string;
-  icon: string;
   showInContact: boolean;
 }
 
@@ -78,11 +78,14 @@ const {
   socials={socials}
 >
   <Nav />
-	<Home />
-	<Career />
-	<Education />
-	<Projects />
-	<Recognition />
-	<Skills />
-	<Contact />
+  <main>
+    <Home />
+    <Career />
+    <Projects />
+    <Recognition />
+    <Education />
+    <Skills />
+    <Contact />
+  </main>
+  <Footer />
 </Layout>

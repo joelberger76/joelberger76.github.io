@@ -1,56 +1,27 @@
 [
   {
     "title": "AIDLC: AI-Driven Software Development Lifecycle",
-    "description": "Set the vision and roadmap for Bread Financial's AI-driven development lifecycle, building a cross-functional team spanning engineering, risk, cyber, and architecture to deliver the company's first working proof of concept.",
-    "images": [],
-    "tech": ["Generative AI", "Agentic AI", "Platform Engineering", "Governance"],
-    "platforms": ["domain"],
-    "visualIcon": "mdi:robot",
-    "category": "AI Initiative"
+    "description": "Set the vision and roadmap for Bread Financial's AI-driven development lifecycle, building a cross-functional team spanning engineering, risk, cyber, and architecture to deliver the company's first working proof of concept."
   },
   {
     "title": "Release Independence",
     "description": "Modernized CI/CD pipelines with immutable proactive controls and automated governance, replacing biweekly releases with on-demand deployments. Shared the journey publicly through Harness talks and video.",
-    "images": [],
-    "tech": ["CI/CD Pipelines", "DevSecOps", "SDLC Governance"],
-    "platforms": ["domain"],
-    "visualIcon": "mdi:source-branch-sync",
-    "category": "Platform Engineering"
+    "link": { "label": "Watch the Harness conversation", "url": "https://youtu.be/jXGH4GpT3Jk" }
   },
   {
     "title": "GenAI Quality Engineering & Test Data Management Portal",
-    "description": "Upgraded Quality Engineering with GenAI-powered test case generation, tagging, and selective execution, then launched a Test Data Management portal processing hundreds of requests per month.",
-    "images": [],
-    "tech": ["Generative AI", "Test Automation", "Quality Engineering"],
-    "platforms": ["domain"],
-    "visualIcon": "mdi:test-tube",
-    "category": "Quality Engineering"
+    "description": "Upgraded Quality Engineering with GenAI-powered test case generation, tagging, and selective execution, then launched a Test Data Management portal processing hundreds of requests per month."
   },
   {
     "title": "Mainframe-to-Cloud Migration",
-    "description": "Stabilized systems after Bread Financial's largest migration of credit card processing off mainframe to Fiserv and Microsoft Azure, cutting Fiserv transaction volume 20-25% via API caching and circuit breakers.",
-    "images": [],
-    "tech": ["Microsoft Azure", "RESTful APIs", "Site Reliability"],
-    "platforms": ["domain"],
-    "visualIcon": "mdi:cloud-sync",
-    "category": "Cloud Migration"
+    "description": "Stabilized systems after Bread Financial's largest migration of credit card processing off mainframe to Fiserv and Microsoft Azure, cutting Fiserv transaction volume 20-25% via API caching and circuit breakers."
   },
   {
     "title": "BreadFinancial.com & NFLExtraPoints.com Launch",
-    "description": "Delivered BreadFinancial.com and NFLExtraPoints.com on a new Adobe Experience Manager platform, anchoring the company's brand transformation and its first card program on the American Express network.",
-    "images": [],
-    "tech": ["Adobe Experience Manager", "Web Applications", "Digital Strategy"],
-    "platforms": ["web"],
-    "visualIcon": "mdi:rocket-launch",
-    "category": "Digital Platform"
+    "description": "Delivered BreadFinancial.com and NFLExtraPoints.com on a new Adobe Experience Manager platform, anchoring the company's brand transformation and its first card program on the American Express network."
   },
   {
     "title": "PartnerPortal",
-    "description": "Delivered Bread Financial's Salesforce-based brand partner platform, growing adoption to over 100 active brands.",
-    "images": [],
-    "tech": ["Salesforce", "System Integration"],
-    "platforms": ["domain"],
-    "visualIcon": "devicon-plain:salesforce",
-    "category": "Enterprise Platform"
+    "description": "Delivered Bread Financial's Salesforce-based brand partner platform, growing adoption to over 100 active brands."
   }
 ]

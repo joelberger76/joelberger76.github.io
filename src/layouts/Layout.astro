@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css'
-import { SITE_CONFIG } from '../config.ts';
 
 interface Props {
   title: string;
@@ -29,9 +28,6 @@ const {
   goatCounterUrl = '',
   socials = [],
 } = Astro.props;
-
-const baseTheme = SITE_CONFIG.baseTheme;
-const defaultTheme = `${baseTheme}-dark`;
 
 // Canonical & OG absolute URLs
 const resolvedSiteUrl = siteUrl || Astro.site?.toString() || '';
@@ -76,7 +72,7 @@ const ogLocale = lang.includes('_') ? lang : `${lang}_${lang.toUpperCase()}`;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -124,71 +120,17 @@ const ogLocale = lang.includes('_') ? lang : `${lang}_${lang.toUpperCase()}`;
     )}
 
     <!-- THEME TOGGLE SCRIPT -->
-    <meta name="theme-color" content="#000000" id="theme-color-meta" />
-    <script is:inline define:vars={{ baseTheme, defaultTheme }}>
-      const savedTheme = localStorage.getItem('theme');
-      let activeTheme = defaultTheme;
-
-      if (savedTheme && savedTheme.startsWith(baseTheme)) {
-        activeTheme = savedTheme;
-      }
-
-      document.documentElement.setAttribute('data-theme', activeTheme);
-      localStorage.setItem('theme', activeTheme);
-
-      // Set mobile status bar mode
-      const isDark = activeTheme.endsWith('-dark');
-      const meta = document.getElementById('theme-color-meta');
-      if (meta) {
-        meta.setAttribute('content', isDark ? '#000000' : '#FFFFFF');
+    <meta name="theme-color" content="#0f0f0f" id="theme-color-meta" />
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.getElementById('theme-color-meta').setAttribute('content', '#ffffff');
       }
     </script>
-
   </head>
-  <body class="bg-container relative min-h-screen overflow-x-hidden antialiased">
-    <div 
-      id="matrix-container" 
-      class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"
-      style="mask-image: linear-gradient(to bottom, black 0%, black 80%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, black 80%, transparent 100%);"
-    ></div>
-
-    <main class="px-2 sm:px-12 md:px-14 lg:px-28 max-w-360 mx-auto relative z-0">
-        <slot />
-    </main>
-
-    <button
-      id="to-top"
-      class="fixed bottom-8 right-8 z-50 p-0 rounded-full bg-background border border-accent/10 shadow-2xl transition-all duration-500 translate-y-20 opacity-0 group flex items-center justify-center cursor-pointer"
-      aria-label="Back to top"
-    >
-      <svg class="w-14 h-14 -rotate-90">
-        <circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="3" class="text-accent/5"></circle>
-        <circle
-          id="progress-circle"
-          cx="28" cy="28" r="24"
-          fill="none"
-          stroke="currentColor" 
-          stroke-width="3"
-          stroke-dasharray="150.7"
-          stroke-dashoffset="150.7"
-          stroke-linecap="round"
-          class="text-accent transition-all duration-100"
-        ></circle>
-      </svg>
-      
-      <div class="absolute text-accent group-hover:scale-110 transition-transform">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M13.0001 7.82843V20H11.0001V7.82843L5.63614 13.1924L4.22192 11.7782L12.0001 4L19.7783 11.7782L18.3641 13.1924L13.0001 7.82843Z"></path>
-        </svg>
-      </div>
-    </button>
-
-    <script>
-      import { initMatrixRain } from '../utils/matrix-rain';
-      import { setupScrollToTop } from '../utils/scroll-to-top';
-
-      initMatrixRain();
-      setupScrollToTop();
-    </script>
+  <body>
+    <div class="page">
+      <slot />
+    </div>
   </body>
 </html>
