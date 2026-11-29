@@ -3,61 +3,61 @@
     {
       "title": "Platform & DevSecOps",
       "skills": [
-        { "name": "Platform Engineering", "icon": "mdi:server-network" },
-        { "name": "DevSecOps", "icon": "mdi:shield-check" },
-        { "name": "CI/CD Pipelines", "icon": "mdi:source-branch-sync" },
-        { "name": "Infrastructure as Code", "icon": "devicon-plain:terraform" },
-        { "name": "DORA Metrics", "icon": "mdi:chart-line" },
-        { "name": "SDLC Governance", "icon": "mdi:gavel" }
+        { "name": "Platform Engineering" },
+        { "name": "DevSecOps" },
+        { "name": "CI/CD Pipelines" },
+        { "name": "Infrastructure as Code" },
+        { "name": "DORA Metrics" },
+        { "name": "SDLC Governance" }
       ]
     },
     {
       "title": "Cloud & Architecture",
       "skills": [
-        { "name": "Microsoft Azure", "icon": "devicon-plain:azure" },
-        { "name": "Amazon Web Services", "icon": "devicon-plain:amazonwebservices" },
-        { "name": "Cloud Native Architecture", "icon": "mdi:cloud" },
-        { "name": "System Integration", "icon": "mdi:connection" }
+        { "name": "Microsoft Azure" },
+        { "name": "Amazon Web Services" },
+        { "name": "Cloud Native Architecture" },
+        { "name": "System Integration" }
       ]
     },
     {
       "title": "AI & Quality Engineering",
       "skills": [
-        { "name": "AIDLC", "icon": "mdi:robot" },
-        { "name": "Agentic AI", "icon": "mdi:robot-outline" },
-        { "name": "Generative AI", "icon": "mdi:creation" },
-        { "name": "Quality Engineering", "icon": "mdi:check-decagram" },
-        { "name": "Test Automation", "icon": "mdi:test-tube" },
-        { "name": "Test Data Management", "icon": "mdi:database-cog" }
+        { "name": "AIDLC" },
+        { "name": "Agentic AI" },
+        { "name": "Generative AI" },
+        { "name": "Quality Engineering" },
+        { "name": "Test Automation" },
+        { "name": "Test Data Management" }
       ]
     },
     {
       "title": "Site Reliability & Observability",
       "skills": [
-        { "name": "Monitoring & Alerting", "icon": "mdi:monitor-eye" },
-        { "name": "Incident Response", "icon": "mdi:alert-decagram" },
-        { "name": "MTTR Reduction", "icon": "mdi:clock-fast" }
+        { "name": "Monitoring & Alerting" },
+        { "name": "Incident Response" },
+        { "name": "MTTR Reduction" }
       ]
     },
     {
       "title": "Leadership & Strategy",
       "skills": [
-        { "name": "Executive Leadership", "icon": "mdi:account-tie" },
-        { "name": "Technology Governance", "icon": "mdi:clipboard-check" },
-        { "name": "Agile Methodologies", "icon": "mdi:sync" },
-        { "name": "Digital Strategy", "icon": "mdi:chart-timeline-variant" },
-        { "name": "Vendor Management", "icon": "mdi:handshake" },
-        { "name": "Enterprise Thinking", "icon": "mdi:domain" }
+        { "name": "Executive Leadership" },
+        { "name": "Technology Governance" },
+        { "name": "Agile Methodologies" },
+        { "name": "Digital Strategy" },
+        { "name": "Vendor Management" },
+        { "name": "Enterprise Thinking" }
       ]
     },
     {
       "title": "Delivery Domains",
       "skills": [
-        { "name": "Web Applications", "icon": "mdi:web" },
-        { "name": "Mobile Applications", "icon": "mdi:cellphone" },
-        { "name": "RESTful APIs", "icon": "mdi:api" },
-        { "name": "Salesforce", "icon": "devicon-plain:salesforce" },
-        { "name": "IT Operations", "icon": "mdi:cog" }
+        { "name": "Web Applications" },
+        { "name": "Mobile Applications" },
+        { "name": "RESTful APIs" },
+        { "name": "Salesforce" },
+        { "name": "IT Operations" }
       ]
     }
   ]

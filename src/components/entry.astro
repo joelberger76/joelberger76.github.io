@@ -1,0 +1,52 @@
+---
+interface Props {
+  period: string;
+}
+
+const { period } = Astro.props;
+---
+
+<div class="entry">
+  <span class="period">{period}</span>
+  <div class="content"><slot /></div>
+</div>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 7fr);
+    gap: 24px;
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .period {
+    color: var(--color-subtext);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .content :global(h3),
+  .content :global(h4) {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .content :global(.meta) {
+    color: var(--color-subtext);
+  }
+
+  @media (max-width: 1080px) {
+    .entry {
+      grid-template-columns: 152px minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>

@@ -1,132 +1,46 @@
 @import "tailwindcss";
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/ibm-plex-sans';
 
 @theme {
-  /* Base Colors - Theme used in @layer base{...} */
-  --color-background: #0F0D29;
-  --color-accent: #A78BFA;
-  --color-maintext: #FFFFFF;
-  --color-subtext: #b2bed1;
-  --color-textrain: #7d7b9c;
+  /* Base Colors - Overridden per theme in the base layer below */
+  --color-background: #0f0f0f;
+  --color-accent: #86a8ff;
+  --color-maintext: #f2f2f2;
+  --color-subtext: #a6a6a6;
 
   /* Fonts */
-  --font-heading: "Space Grotesk Variable", sans-serif;
-  --font-body: "Inter Variable", sans-serif;
-
-  /* Custom Animations */
-  --animate-fall: fall linear forwards;
-  --animate-bounce-twice: double-bounce-pause 5.6s ease-in-out infinite;
-
-  @keyframes fall {
-    0% { transform: translateY(-5vh); opacity: 0; }
-    10% { opacity: 0.5; }
-    90% { opacity: 0.3; }
-    100% { transform: translateY(90vh); opacity: 0; }
-  }
-
-  @keyframes double-bounce-pause {
-    0%, 5.3%, 10.7%, 100% { transform: translateY(0); }
-    2.6% { transform: translateY(-8px); }
-    8% { transform: translateY(-8px); }
-  }
-
-  @keyframes launch {
-    0% { transform: translateY(0) scale(1); opacity: 1; }
-    100% { transform: translateY(-50px) scale(0.5); opacity: 0; }
-  }
+  --font-body: "IBM Plex Sans Variable", "IBM Plex Sans", Arial, sans-serif;
 }
 
 @layer base {
-  /* Default Theme - Dark */
+  /* Dark (default) */
   :root,
-  [data-theme="default-dark"] {
-    --color-background: #0F0D29;
-    --color-accent: #A78BFA;
-    --color-maintext: #FFFFFF;
-    --color-subtext: #b2bed1;
-    --color-textrain: #7d7b9c;
+  [data-theme="dark"] {
+    --color-background: #0f0f0f;
+    --color-accent: #86a8ff;
+    --color-maintext: #f2f2f2;
+    --color-subtext: #a6a6a6;
     color-scheme: dark;
   }
 
-  /* Default Theme - Light */
-  [data-theme="default-light"] {
-    --color-background: #F5F3FF;
-    --color-accent: #7C3AED;
-    --color-maintext: #1E1B4B;
-    --color-subtext: #4B5563;
-    --color-textrain: #97a7dc;
+  /* Light */
+  [data-theme="light"] {
+    --color-background: #ffffff;
+    --color-accent: #1f4fd8;
+    --color-maintext: #0c0c0c;
+    --color-subtext: #595959;
     color-scheme: light;
   }
-
-  /* Strategic Architect - Dark */
-  [data-theme="strategic-dark"] {
-    --color-background: #0F172A;
-    --color-accent: #38BDF8;
-    --color-maintext: #F1F5F9;
-    --color-subtext: #a0adbf;
-    --color-textrain: #4d5b6f;
-    color-scheme: dark;
-  }
-
-  /* Strategic Architect - Light */
-  [data-theme="strategic-light"] {
-    --color-background: #F8FAFC;
-    --color-accent: #0284C7;
-    --color-maintext: #0F172A;
-    --color-subtext: #475569;
-    --color-textrain: #9eb9da;
-    color-scheme: light;
-  }
-
-  /* Modern Innovator - Dark */
-  [data-theme="innovator-dark"] {
-    --color-background: #0B0F0E;
-    --color-accent: #BEF264;
-    --color-maintext: #FFFFFF;
-    --color-subtext: #c4c3c3;
-    --color-textrain: #567b6c;
-    color-scheme: dark;
-  }
-
-  /* Modern Innovator - Light */
-  [data-theme="innovator-light"] {
-    --color-background: #F0FDF4;
-    --color-accent: #06aa73;
-    --color-maintext: #064E3B;
-    --color-subtext: #4B5563;
-    --color-textrain: #7fbc9e;
-    color-scheme: light;
-  }
-
-  /* Executive Minimalist - Dark */
-  [data-theme="executive-dark"] {
-    --color-background: #121212;
-    --color-accent: #EAB308;
-    --color-maintext: #FAFAF9;
-    --color-subtext: #dad0c9;
-    --color-textrain: #777271;
-    color-scheme: dark;
-  }
-
-  /* Executive Minimalist - Light */
-  [data-theme="executive-light"] {
-    --color-background: #FCF8F1;
-    --color-accent: #B45309;
-    --color-maintext: #1C1917;
-    --color-subtext: #71665f;
-    --color-textrain: #e2a787;
-    color-scheme: light;
-  }
-
 
   /* Core Element Styles */
   html {
-    /* Safari auto-shrinks text inside constrained flex/grid boxes
-       (e.g. the Core Competencies skill-cards) unless this is set;
-       Chrome doesn't do this, which is why it only showed up there. */
+    /* Safari auto-adjusts text size inside constrained flex/grid boxes
+       unless this is set. */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    background-color: var(--color-background);
+    /* Hairline between rows, derived so it works in every palette */
+    --rule: color-mix(in srgb, var(--color-maintext) 22%, var(--color-background));
   }
 
   *::selection {
@@ -134,48 +48,56 @@
   }
 
   body {
-    @apply font-body antialiased text-maintext;
-    /* Plain fallback so a color-mix()/gradient parsing failure (e.g. WebKit beta bugs)
-       still leaves a solid themed background instead of the browser's default white canvas. */
-    background-color: var(--color-background);
-    background: linear-gradient(
-      135deg,    
-      color-mix(in srgb, var(--color-background), black 16%) 0%,
-      var(--color-background) 50%,
-      color-mix(in srgb, var(--color-background), white 16%) 100%
-    );
+    @apply font-body antialiased text-maintext bg-background;
+    font-size: 1rem;
+    line-height: 1.5;
     min-height: 100vh;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .section-container {
-    @apply py-12 md:py-20 px-4 md:px-0;
+  .page {
+    max-width: 1304px;
+    margin-inline: auto;
+    padding-inline: max(5vw, 16px);
   }
 
-  .falling-letter {
-    @apply absolute font-heading font-extralight select-none pointer-events-none leading-none;
-    animation: fall linear forwards;
+  /* Page grid shared by the header, hero, and every section:
+     a narrow label column, then content. */
+  .page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 24px;
   }
-  
-  .launching {
-    animation: launch 0.5s ease-in forwards;
-  }
-}
 
-/* Custom Scrollbar for a cleaner look */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background-color: var(--color-background);
-}
-::-webkit-scrollbar-thumb {
-  border-radius: 100px;
-  background-color: color-mix(in srgb, var(--color-accent), transparent 50%);
-}
-::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in srgb, var(--color-accent), transparent 25%);
+  .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 820px) {
+    .page-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }
 
 /* Accessibility: respect OS-level "Reduce Motion" preference */

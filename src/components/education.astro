@@ -1,119 +1,23 @@
 ---
+import Section from './section.astro';
+import Entry from './entry.astro';
 import educationData from '../data/education.json';
-import EducationCard from './education-card.astro';
 ---
 
-<section id="education" class="section-container max-w-6xl mx-auto overflow-hidden">
-  <div class="container mx-auto reveal-content" style="animation-delay: 1000ms;">
-    <div>
-      <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-8 flex items-center gap-4">
-        <span class="text-accent">/</span> Education & Executive Programs
-      </h2>
-    </div>
-
-    <div class="relative">
-      {/* Vertical Line*/}
-      <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 top-5 bottom-0 w-0.5 bg-linear-to-b from-accent via-white/10 to-transparent"></div>
-
-      {/* Mobile View */}
-      <div class="md:hidden space-y-8">
-        {educationData.map((item, index) => (
-          <div class="edu-scroll-stat relative pl-6">
-            {/* Dot for mobile view*/}
-            <div class="absolute left-0 top-1 z-10">
-              <div class={`w-4 h-4 rounded-full border-4 border-[#0a0a0a]
-                          ${index === 0 ? 'bg-accent shadow-[0_0_15px_var(--color-accent)] animate-pulse' : 'bg-accent/50'}`}>
-              </div>
-            </div>
-
-            <EducationCard item={item} variant="mobile" />
-          </div>
-        ))}
-      </div>
-
-      {/* Desktop View */}
-      <div class="hidden md:block space-y-4">
-        {educationData.map((item, index) => (
-          <div class="edu-scroll-stat relative grid grid-cols-2">
-            {/* Center Dot */}
-            <div class="absolute left-1/2 -translate-x-1/2 top-1 z-10">
-              <div class={`w-4 h-4 rounded-full border-4 border-[#0a0a0a]
-                          ${index === 0 ? 'bg-accent shadow-[0_0_15px_var(--color-accent)] animate-pulse' : 'bg-accent/50'}`}>
-              </div>
-            </div>
-
-            {/* Left Side (even items) */}
-            <div class="md:px-6 md:py-0">
-              {index % 2 === 0 ? (
-                <EducationCard item={item} variant="desktop-left" />
-              ) : <div class="h-full pointer-events-none"></div>}
-            </div>
-
-            {/* Right Side (odd items) */}
-            <div class="md:px-6 md:py-0">
-              {index % 2 !== 0 ? (
-                <EducationCard item={item} variant="desktop-right" />
-              ) : <div class="h-full pointer-events-none"></div>}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+<Section id="education" title="Education">
+  <div class="group">
+    {educationData.map((item) => (
+      <Entry period={item.period}>
+        <h3>{item.degree}</h3>
+        <p class="meta">{item.institution}</p>
+      </Entry>
+    ))}
   </div>
-</section>
+</Section>
 
 <style>
-  /* Reveal whole section when website loads */
-  .reveal-content {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: revealIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-
-  @keyframes revealIn {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Initial state of the card */
-  .edu-scroll-stat {
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* Revealed state while scrolling*/
-  .edu-scroll-stat.reveal {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  .group > :global(.entry:first-child) {
+    border-top: 0;
+    padding-top: 4px;
   }
 </style>
-
-<script>
-  function revealEducationCards() {
-    const cards = document.querySelectorAll('.edu-scroll-stat');
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const index = Array.from(cards).indexOf(entry.target);
-          setTimeout(() => {
-            entry.target.classList.add('reveal');
-          }, (index % 3) * 150);
-
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.15,
-      rootMargin: '0px 0px -10px 0px'
-    });
-
-    cards.forEach(card => observer.observe(card));
-  }
-
-  revealEducationCards();
-  document.addEventListener('astro:after-swap', revealEducationCards);
-</script>
