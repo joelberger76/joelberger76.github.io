@@ -10,7 +10,7 @@ interface Project {
 
 const projects: Project[] = projectsData;
 
-// The first entries in projects.json get larger headings.
+// The first entries in projects.json are featured above the rest.
 const LEAD_COUNT = 2;
 ---
 
@@ -44,10 +44,27 @@ const LEAD_COUNT = 2;
     margin-bottom: 8px;
   }
 
+  article:not(.lead) {
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    color: var(--color-subtext);
+  }
+
+  article:not(.lead) h3 {
+    color: var(--color-maintext);
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    padding-bottom: 12px;
+  }
+
   .lead h3 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 700;
+    line-height: 1.15;
     letter-spacing: -0.02em;
+    margin-bottom: 12px;
   }
 
   .project-link {
@@ -58,6 +75,10 @@ const LEAD_COUNT = 2;
   @media (max-width: 600px) {
     .projects {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    article:not(.lead) {
+      font-size: 0.9375rem;
     }
   }
 </style>

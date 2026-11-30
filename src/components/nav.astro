@@ -36,4 +36,19 @@ const navItems = [
   a {
     text-decoration: none;
   }
+
+  /* Four links fit on one row on phones; Education is still on the page. */
+  @media (max-width: 600px) {
+    header {
+      gap: 14px;
+    }
+
+    nav {
+      column-gap: 14px;
+    }
+
+    a[href="#education"] {
+      display: none;
+    }
+  }
 </style>
